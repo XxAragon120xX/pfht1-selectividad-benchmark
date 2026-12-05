@@ -1,0 +1,34 @@
+# --- Salidas crudas de docking: voluminosas, van a Zenodo, no a git ---
+produccion/salidas/
+controles/salidas/
+_tmp_pb/
+
+# --- Estudio anterior (manuscrito v6), no es parte de este trabajo ---
+docking_local/
+dock_ext/
+resultados_ext/
+
+# --- Literatura con derechos de autor ---
+literatura/
+
+# --- Manuscritos: contienen compuestos propios sin publicar ---
+manuscrito/
+
+# --- Trayectorias y binarios pesados ---
+*.xtc
+*.trr
+*.dcd
+*.edr
+*.cpt
+
+# --- Python ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Compuestos propios sin publicar: los InChIKey revelan la estructura ---
+datos/compuestos_propios_verificacion.md
+
+# --- Notas de trabajo internas (incluyen acceso al cluster) ---
+CONTEXTO_NUEVO_CHAT.md
+LEEME.md
