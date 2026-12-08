@@ -1,4 +1,4 @@
-# Resultado de la fase 1: el desenlace primario
+﻿# Resultado de la fase 1: el desenlace primario
 
 Fecha: 2026-12-02. Pre-especificacion 1.1, desenlace 6.0.
 126 corridas: 21 ligandos de Ortiz x 2 receptores (6M2L, 6THA) x vina x 3 semillas.
@@ -11,7 +11,7 @@ n = 18, con 9 selectivos a PfHT1 y 9 anti-selectivos.
 Delta-score = puntaje(PfHT1) - puntaje(GLUT1); un metodo que funcione da rho
 **negativo**. El valor obtenido es indistinguible de cero.
 
-**Acierto de signo: 8/18 = 44 %**, p = 0.760, IC95 Wilson [27 %, 100 %].
+**Acierto de signo: 8/18 = 44 %**, p = 0.815, IC95 Wilson [24.6 %, 66.3 %].
 El umbral pre-especificado era 13/18 (72 %). Esta **por debajo del azar**.
 
 Potencia (secundario): rho(-puntaje PfHT1, pIC50 de PfHT) = -0.008, p = 0.974.
