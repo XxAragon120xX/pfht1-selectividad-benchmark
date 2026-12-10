@@ -1,7 +1,33 @@
-﻿# Resultado de la fase 1: el desenlace primario
+# Resultado de la fase 1: el desenlace primario
 
 Fecha: 2026-12-02. Pre-especificacion 1.1, desenlace 6.0.
 126 corridas: 21 ligandos de Ortiz x 2 receptores (6M2L, 6THA) x vina x 3 semillas.
+
+> **Correccion del 2026-12-10 — leer antes que nada.** Este documento es el
+> registro fechado de la fase 1 (2 dic) y se conserva como tal. Las cifras de
+> abajo son anteriores a dos cambios posteriores, asi que **las que mandan son
+> las de `RESUMEN.md`**, resumidas aqui:
+>
+> 1. **Intercambio de las filas 5 y 6 de Ortiz** (verificado por InChIKey contra
+>    ChEMBL, aplicado sin redockear el 10 dic).
+> 2. **Todos los IC se recalcularon con un solo metodo**: BCa, 10.000
+>    remuestreos, semilla 1, `scipy.stats.bootstrap`. Los IC que aparecen abajo
+>    salieron de una implementacion que no se pudo reproducir.
+>
+> | cifra | abajo (vieja) | vigente |
+> |---|---|---|
+> | rho(Delta, log10 SI) | -0.039, IC [-0.459, +0.421] | **-0.031**, p 0.903, IC **[-0.433, +0.434]** |
+> | acierto de signo | 8/18 | 8/18 (sin cambio), binomial p 0.815, Wilson [24.6 %, 66.3 %] |
+> | secundario, -puntaje(6M2L) vs pIC50 PfHT | -0.008, p 0.974 | **-0.045**, p 0.858 |
+> | control, atomos pesados vs log10 SI | -0.017, IC [-0.531, +0.457] | **-0.026**, p 0.918, IC **[-0.486, +0.513]** |
+> | control, peso molecular vs log10 SI | +0.134, IC [-0.394, +0.553] | **+0.132**, p 0.601, IC **[-0.366, +0.580]** |
+> | sensibilidad, sin la fila 9 | -0.018, 7/17 | **-0.009**, 7/17 |
+> | rho(Delta, atomos pesados), n=18 | -0.827 | -0.827 (sin cambio) |
+>
+> No cambia ninguna conclusion: el desenlace primario sigue siendo nulo, H2 y H3
+> siguen rechazadas, y el sesgo por tamano del Delta sigue siendo -0.83. Las
+> demas filas de las tablas de abajo (sesgo por receptor, subconjuntos sin las
+> filas 5 y 6, ruido entre semillas) no se mueven con el intercambio.
 
 ## Desenlace primario
 

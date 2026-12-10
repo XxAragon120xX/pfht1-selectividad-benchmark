@@ -55,7 +55,7 @@ def trabajo(t):
     if func == "vinardo": cmd += ["--scoring", "vinardo"]
     try:
         with open(os.path.join(d, f"{lig}_s{s}.log"), "w") as lg:
-            r = subprocess.run(cmd, stdout=lg, stderr=subprocess.STDOUT, timeout=3600)
+            r = subprocess.run(cmd, stdout=lg, stderr=subprocess.STDOUT, timeout=14400)
         if r.returncode != 0:
             if os.path.exists(out): os.remove(out)
             return t, f"ERROR({r.returncode})"

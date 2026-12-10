@@ -3,8 +3,8 @@ id,code,smiles,formula,mw,hac,IC50_PfHT_uM,IC50_GLUT1_uM,SI_GLUT1_over_PfHT,EC50
 2,TCMDC-137335,CCC(C)(CC)C(=O)n1ncc2c3c(N)nc(N)nc3ccc21,C16H20N6O,312.38,23,3.0,44,15,0.01,2,ChEMBL579584
 3,TCMDC-137333,CC(C)C(C(=O)n1ncc2c3c(N)nc(N)nc3ccc21)C(C)C,C17H22N6O,326.4,24,1.1,8.1,7.4,0.65,2,ChEMBL525506
 4,TCMDC-125226,CCC(C)(C)C1CCc2[nH]c3ccccc3c(=O)c2C1,C18H23NO,269.39,20,27,5.7,0.21,0.38,2,ChEMBL586471
-5,TCMDC-124979,Cc1cc(=O)[nH]c(-n2nc(C)cc2NC(=O)C(c2ccccc2)c2ccccc2)n1,C23H21N5O2,399.45,30,3.4,0.25,0.073,0.86,2,ESTRUCTURA DIBUJADA; ChEMBL asigna este SMILES a TCMDC-124945 -> posible transposicion de codigos entre filas 5 y 6
-6,TCMDC-124945,COc1ccc(Nc2cc(C)nc(Nc3ccc(NC(C)=O)cc3)n2)cc1,C20H21N5O2,363.42,27,12,0.66,0.055,0.84,2,ESTRUCTURA DIBUJADA; ChEMBL asigna este SMILES a TCMDC-124979 -> posible transposicion de codigos entre filas 5 y 6
+5,TCMDC-124979,COc1ccc(Nc2cc(C)nc(Nc3ccc(NC(C)=O)cc3)n2)cc1,C20H21N5O2,363.42,27,3.4,0.25,0.073,0.86,2,SWAP aplicado segun ChEMBL; ver datos/verificacion_ortiz_chembl.md
+6,TCMDC-124945,Cc1cc(=O)[nH]c(-n2nc(C)cc2NC(=O)C(c2ccccc2)c2ccccc2)n1,C23H21N5O2,399.45,30,12,0.66,0.055,0.84,2,SWAP aplicado segun ChEMBL; ver datos/verificacion_ortiz_chembl.md
 7,GNF-Pf-3184,O=C1c2ccc3c4c(ccc(c24)C(=O)N1CCCCO)C(=O)N(CCCCO)C3=O,C22H22N2O6,410.43,30,0.051,3.6,71,0.79,2,Malaria Box; transcrito del dibujo (diimida de naftaleno)
 8,TCMDC-123720,CC(C)(C)C(=O)Nc1ccc(C(=O)Nc2cccc(-c3nc4ccccc4[nH]3)c2)cc1,C25H24N4O2,412.49,31,2.7,0.37,0.14,0.28,2,ChEMBL586888
 9,TCMDC-125281,CCN1CCN(Cc2ccc(NC(=O)c3cc4ccc5cccnc5c4[nH]3)cc2)CC1,C25H27N5O,413.53,31,3.5,9.5,2.7,0.38,2,ChEMBL525486
