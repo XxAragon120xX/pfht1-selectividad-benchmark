@@ -88,3 +88,40 @@ la preparación, dan una diferencia. Cuantificarla de verdad pediría varias
 semillas de confórmero por compuesto. Y cambia el confórmero de partida, no el
 protocolo: la protonación, el método de minimización y el generador siguen
 siendo los mismos, así que esto acota una fuente de varianza, no todas.
+
+---
+
+## Adenda: la tercera preparación (congelada el 2026-12-11, antes de correrla)
+
+La segunda preparación (semilla 2024) dio RAMA B, RAMA D, y RAMA C no se cumple. Y dio
+además un resultado **post hoc, fuera de este criterio**: el sesgo por tamaño se mueve
+mucho (rho(Delta, HAC) de −0.796 a −0.173; el bootstrap pareado 6M2L frente a 6THA de
+p<0.0001 a p 0.338). Con dos preparaciones eso es una diferencia, no una dispersión.
+
+La tercera preparación (semilla de confórmero 7, `run_repreparacion.py 7`, mismas 126
+corridas) se lee así, y esto se fija **antes** de correrla:
+
+**Para el desenlace primario**, los mismos umbrales pre-especificados de siempre:
+|rho| >= 0.5 o acierto de signo >= 13/18. Si ninguna de las tres preparaciones los
+alcanza, el nulo es robusto a la preparación y así se reporta. Se dan las tres cifras a
+la vista, nunca una sola.
+
+**Para el diagnóstico de tamaño de la sección 3.6**, que es lo que esto viene a decidir,
+se cuenta en cuántas de las tres preparaciones el bootstrap pareado de 6M2L frente a
+6THA da p < 0.05:
+
+- **3 de 3** → el diagnóstico aguanta. La preparación 2024 era el caso raro. 3.6 se
+  mantiene y se le añade la dispersión como dato de reproducibilidad.
+- **2 de 3** → el diagnóstico aguanta **con reserva explícita**. Se matiza 3.6 diciendo
+  que una de tres preparaciones no lo reproduce, y la recomendación de las Conclusiones
+  pasa a exigir que el test se corra sobre preparaciones independientes.
+- **1 de 3**, o sea solo producción → **el hallazgo es específico de una preparación.**
+  3.6 se reescribe, la frase del Abstract sobre el diagnóstico de dos correlaciones se
+  cae, y el diagnóstico pasa de contribución a ejemplo de por qué un resultado de este
+  tipo no es fiable con una sola preparación.
+- **0 de 3** no puede ocurrir: producción ya dio p<0.0001.
+
+**La cifra que se reporta como resumen** es el rango de rho(Delta, HAC) entre las tres
+preparaciones. Es la medida directa de cuánto depende de una decisión que nadie reporta.
+
+Nada de esto cambia el desenlace primario del paper, que sigue siendo el de producción.
