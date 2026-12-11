@@ -15,6 +15,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 RECS = ["6M2L", "6M20", "7CRZ", "4ZW9"]
 FN = os.environ.get("SCORES", "vina")   # vina (docking original) | vinardo (rescore_vinardo.csv)
 PFX = "" if FN == "vina" else FN + "_"
+# Compuestos propios retirados: se reservan para otro trabajo.
 MINE = []
 th = pd.read_csv("th_series.csv")
 th["hac"] = [Chem.MolFromSmiles(s).GetNumHeavyAtoms() for s in th["smiles"]]
