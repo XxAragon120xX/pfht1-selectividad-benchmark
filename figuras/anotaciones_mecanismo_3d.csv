@@ -1,0 +1,4 @@
+receptor,proteina,rmsd_modo1_s1,rmsd_modo1_s2,rmsd_modo1_s3,rmsd_mejor_modo,n_modos,cristal_min,dock_modo1,diferencia,diagnostico
+6M20,PfHT1,0.98,0.98,0.98,0.98,27,,,,
+6M2L,PfHT1,3.93,3.94,4.06,2.97,27,-5.561,-6.559,1.00,puntuacion
+7CRZ,hGLUT3,10.05,8.12,9.59,5.39,27,-7.586,-6.822,-0.76,muestreo

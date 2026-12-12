@@ -23,7 +23,7 @@ from scipy.stats import bootstrap, spearmanr
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from estilo_figuras import META, NEGRO, TRAMA, aplicar  # noqa: E402
+from estilo_figuras import escribir_leyenda, META, NEGRO, TRAMA, aplicar  # noqa: E402
 
 SALIDA = RAIZ / "figuras" / "selectividad_delta_score.png"
 PFHT, GLUT, FUNC = "6M2L", "6THA", "vina"
@@ -78,20 +78,33 @@ def main():
 
     ax.set_xlim(*lim_x)
     ax.set_ylim(*lim_y)
-    ax.set_xlabel("log$_{10}$ SI medido (IC$_{50}$ hGLUT1 / PfHT)")
-    ax.set_ylabel("Delta de puntaje (kcal mol$^{-1}$)\n"
-                  "menor = predicho selectivo a PfHT1")
-    ax.text(0.0, 1.11, "El Delta no ordena la selectividad medida",
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=9)
-    ax.text(0.0, 1.02, f"$\\bullet$ signo correcto ({k})      "
-            f"$\\circ$ signo incorrecto ({n - k})",
+    ax.set_xlabel("measured log$_{10}$ SI (IC$_{50}$ hGLUT1 / PfHT)")
+    ax.set_ylabel("score difference $\\Delta$ (kcal mol$^{-1}$)\n"
+                  "lower = predicted selective for PfHT1")
+    # Sin titulo dentro de la figura: va en la leyenda (convencion de revista).
+    ax.text(0.0, 1.02, f"$\\bullet$ sign correct ({k})      "
+            f"$\\circ$ sign incorrect ({n - k})",
             transform=ax.transAxes, ha="left", va="bottom", fontsize=7,
             color=META)
     ax.text(0.97, 0.28,
-            f"$\\rho$ = {rho:+.3f}   p = {p:.3f}\nIC95 [{ci.low:+.3f}, {ci.high:+.3f}]"
-            f"\nsigno {k}/{n} (umbral 13/{n}), n = {n}",
+            f"$\\rho$ = {rho:+.3f}   p = {p:.3f}\n95% CI [{ci.low:+.3f}, {ci.high:+.3f}]"
+            f"\nsign {k}/{n} (threshold 13/{n}), n = {n}",
             transform=ax.transAxes, ha="right", va="top", fontsize=7, color=META,
             linespacing=1.6)
+    escribir_leyenda(
+        "Figure S. The score difference does not order measured selectivity.",
+        ["Each point is one compound of the primary set with a defined "
+         "selectivity ratio (n = %d). The vertical axis is Δ = score(PfHT1 6M2L) "
+         "− score(hGLUT1 6THA), Vina, the mean of three docking seeds, so a "
+         "negative Δ is a prediction of selectivity for the parasite "
+         "transporter; the horizontal axis is the measured ratio of IC50 "
+         "values. Filled symbols are compounds whose sign Δ predicts correctly, "
+         "open symbols those it does not; the shaded quadrants are where a "
+         "correct prediction falls." % n],
+        "Spearman ρ = %+.3f (p = %.3f; 95%% BCa CI %+.3f to %+.3f) against a "
+        "pre-specified threshold of ρ ≤ −0.5, and sign agreement %d/%d against "
+        "a pre-specified threshold of 13/%d. Neither criterion is met."
+        % (rho, p, ci.low, ci.high, k, n, n))
     fig.tight_layout()
     SALIDA.parent.mkdir(exist_ok=True)
     fig.savefig(SALIDA)

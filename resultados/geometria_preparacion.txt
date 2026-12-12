@@ -1,0 +1,78 @@
+TEST DE GEOMETRIA INICIAL -- aplica controles/criterio_geometria.md
+Criterio congelado antes de calcular. Una sola lectura.
+
+Reconstruccion: coordenadas de atomos pesados + ordenes de enlace del
+SMILES + H repuestos y relajados con los pesados fijos (MMFF94s).
+
+ORT1    tension 42/2024/7 =   6.8 /  0.0 /  1.9  disp  6.78   Delta -0.138 /+1.286 /+0.876  disp 1.423   RMSD 2.28/1.96  anillo6 theta 92/2/177 (bote/torcido=silla)
+ORT2    tension 42/2024/7 =   0.0 /  0.0 / 19.5  disp 19.53   Delta +0.918 /+0.930 /+0.651  disp 0.279   RMSD 0.00/2.09  
+ORT3    tension 42/2024/7 =  13.8 /  0.0 /  0.0  disp 13.75   Delta +0.510 /+0.751 /+0.630  disp 0.240   RMSD 1.65/1.65  
+ORT4    tension 42/2024/7 =   0.0 /  2.4 /  3.1  disp  3.12   Delta +0.777 /+0.222 /+0.794  disp 0.572   RMSD 1.94/0.79  
+ORT5    tension 42/2024/7 =   0.2 /  5.1 /  0.0  disp  5.05   Delta +0.638 /+0.046 /+0.621  disp 0.592   RMSD 2.16/0.67  
+ORT6    tension 42/2024/7 =  22.2 / 24.7 /  0.0  disp 24.70   Delta +0.229 /+1.792 /+0.708  disp 1.563   RMSD 1.97/2.08  
+ORT7    tension 42/2024/7 =   0.0 /  7.5 /  0.0  disp  7.51   Delta +0.601 /+0.649 /+0.684  disp 0.083   RMSD 1.70/1.68  
+ORT8    tension 42/2024/7 =   3.5 /  0.0 /  6.4  disp  6.36   Delta -0.527 /-0.728 /-0.452  disp 0.276   RMSD 1.65/1.86  
+ORT9    tension 42/2024/7 =   0.2 /  2.0 /  0.0  disp  1.97   Delta -0.699 /+0.268 /+0.033  disp 0.967   RMSD 1.69/1.93  anillo6 theta 90/90/86 (bote/torcido)
+ORT10   tension 42/2024/7 =   0.0 /  6.1 /  1.1  disp  6.11   Delta +1.752 /+0.899 /+1.576  disp 0.853   RMSD 1.60/0.98  anillo6 theta 93/91/5 (bote/torcido=silla)
+ORT11   tension 42/2024/7 =   0.2 /  1.5 /  0.0  disp  1.46   Delta -0.590 /+0.293 /-0.583  disp 0.882   RMSD 3.07/1.38  anillo6 theta 93/2/87 (bote/torcido=silla)
+ORT12   tension 42/2024/7 =   0.0 /  7.0 /  1.9  disp  6.98   Delta -0.094 /+1.221 /+1.792  disp 1.886   RMSD 2.65/2.82  anillo6 theta 4/87/93 (bote/torcido=silla)
+ORT13   tension 42/2024/7 =   3.3 /  6.6 /  0.0  disp  6.63   Delta +0.172 /+0.694 /+0.361  disp 0.521   RMSD 2.83/2.30  anillo6 theta 4/175/177 (silla)
+ORT14   tension 42/2024/7 =   6.3 /  0.0 / 12.2  disp 12.17   Delta +0.045 /+1.210 /+0.888  disp 1.164   RMSD 1.81/2.47  
+ORT15   tension 42/2024/7 =   4.4 /  0.0 /  4.2  disp  4.39   Delta -0.019 /+0.460 /+0.517  disp 0.535   RMSD 2.64/2.51  anillo6 theta 90/89/89 (bote/torcido)
+ORT16   tension 42/2024/7 =   1.4 /  0.0 /  0.1  disp  1.37   Delta +0.603 /+0.636 /+0.612  disp 0.033   RMSD 2.13/2.14  
+ORT17   tension 42/2024/7 =   0.0 /  1.4 /  5.2  disp  5.20   Delta +1.138 /+0.839 /+1.000  disp 0.299   RMSD 2.64/2.13  
+ORT18   tension 42/2024/7 =   0.0 /  1.3 /  1.3  disp  1.35   Delta +1.003 /+0.544 /+0.509  disp 0.493   RMSD 2.39/2.38  
+ORT19   tension 42/2024/7 =   0.0 /  1.4 /  1.3  disp  1.40   Delta +1.159 /+1.048 /+1.175  disp 0.128   RMSD 0.55/1.94  
+ORT20   tension 42/2024/7 =   0.0 /  0.0 /  3.8  disp  3.83   Delta +0.614 /+0.633 /+0.720  disp 0.106   RMSD 0.00/1.43  
+ORT21   tension 42/2024/7 =   1.1 /  0.0 /  0.0  disp  1.12   Delta -3.920 /-3.565 /-4.138  disp 0.574   RMSD 1.01/1.01  
+
+CSV: C:\Users\USUARIO\Desktop\PfHT1_paper\resultados\geometria_preparacion.csv  (21 compuestos)
+
+========================================================================
+PRIMARIO: Spearman(dispersion de tension, dispersion de Delta)
+========================================================================
+n = 21   rho = +0.205   p = 0.3722 (asintotico)
+efecto minimo detectable con n = 21, alfa 0.05, potencia 0.80: |rho| ~ 0.58
+umbral congelado: rho >= 0.50 Y p < 0.05 Y rho positivo
+
+Sensibilidad, n = 18 (los que tienen SI definido):
+  n = 18   rho = +0.098   p = 0.6987
+
+========================================================================
+SECUNDARIOS (ninguno se reporta solo)
+========================================================================
+S1  recorrido de theta (Cremer-Pople) vs disp. de Delta:
+    n = 8   rho = +0.048   p = 0.9108
+    DIAGNOSTICO, fuera del criterio congelado: con theta plegado a
+    [0, 90], que mide forma e ignora si la silla se invirtio,
+    rho = +0.310   p = 0.4556.
+    Si las dos cifras difieren mucho, parte del recorrido de S1 son
+    inversiones de silla, que son la MISMA forma. Se reportan juntas.
+S2  cambian de clase de pucker: 4 (mediana disp. Delta 1.153)
+    no cambian:                 4 (mediana 0.751)
+    Mann-Whitney U = 12.0, p exacto = 0.3429
+S3  dispersion del RMSD interno vs disp. de Delta  (CONTROL DE
+    ESPECIFICIDAD):  n = 21   rho = +0.356   p = 0.1134
+
+========================================================================
+CONTROLES DE CONFUSION
+========================================================================
+C1  parcial controlando atomos pesados y enlaces rotables:
+    rho_parcial = +0.128   p = 0.5795
+    (crudo +0.205)
+C2  sin anillo saturado de 5 o 6: 13 compuestos (ORT2, ORT3, ORT4, ORT5, ORT6, ORT7, ORT8, ORT16, ORT17, ORT18, ORT19, ORT20, ORT21)
+    siguen DENTRO del primario, como manda el criterio
+
+========================================================================
+VEREDICTO, aplicando el criterio congelado
+========================================================================
+RAMA C. El mecanismo NO generaliza. La observacion de los cuatro compuestos se declara un subconjunto seleccionado que no se sostiene en el conjunto completo y se retira de todas partes. El paper se queda con la magnitud de la varianza de preparacion, que ya esta establecida y no depende de este test.
+
+RAMA D (transversal): el control de especificidad S3 da rho = +0.356 frente al +0.205 de la tension.
+    S3 correlaciona IGUAL O MAS que la tension: lo que se afirme se
+    formula como 'la geometria de partida', NO como 'la tension del
+    anillo'. Los datos no distinguen una de la otra.
+
+Recordatorio del criterio, va al texto salga lo que salga: con n = 21 el
+efecto minimo detectable es |rho| ~ 0.58, asi que un nulo dice que no hay
+un efecto FUERTE, no que no haya efecto.

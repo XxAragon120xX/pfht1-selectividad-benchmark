@@ -1,0 +1,89 @@
+==============================================================================
+2s DE HUANG: PREPARACION, 30 CORRIDAS Y SENSIBILIDAD
+inicio: 2026-12-11 14:13:21
+==============================================================================
+
+##############################################################################
+# 1. preparacion del 2s, protocolo identico a prep_ext.py
+##############################################################################
+  atomos pesados del SMILES: 37
+  minimizacion: MMFF
+  escrito C:\Users\USUARIO\Desktop\PfHT1_paper\docking_local\ligands_ext\H_2s.pdbqt
+
+##############################################################################
+# 2. asercion de integridad antes de dockear
+##############################################################################
+  atomos pesados en el .pdbqt : 37
+  esperados del SMILES        : 37
+  COINCIDE. Sigue el docking.
+
+##############################################################################
+# 3. 30 corridas: 5 receptores x 2 funciones x 3 semillas
+##############################################################################
+  30 corridas, 15 en paralelo
+  5/30  18.6 min
+  10/30  24.9 min
+  15/30  29.3 min
+  20/30  40.2 min
+  25/30  48.7 min
+  30/30  51.1 min
+  fallidas: 0
+
+##############################################################################
+# 4. recoger los puntajes
+##############################################################################
+  30 filas -> C:\Users\USUARIO\Desktop\PfHT1_paper\produccion\puntajes_2s_huang.csv
+  etiquetadas como ligando='2s' (id del conjunto); archivo H_2s.pdbqt
+
+##############################################################################
+# 5. analisis de sensibilidad: n = 56/51 frente a n = 57/52
+##############################################################################
+
+conjunto de Huang
+  primario (sin 2s) : n = 56, atomos pesados 30-44, sin censurar 51
+  con el 2s         : n = 57, atomos pesados 30-44, sin censurar 52
+
+Tabla 8  rho(puntaje absoluto, atomos pesados)
+  receptor   sin 2s    con 2s     dif
+  6M2L      -0.645    -0.663    -0.018
+  6M20      -0.393    -0.399    -0.006
+  6THA      -0.572    -0.593    -0.020
+  7CRZ      -0.463    -0.484    -0.020
+  4ZW9      -0.449    -0.463    -0.014
+
+Tabla 9  rho(Delta, atomos pesados), filas de Huang
+  6M2L vs 6THA   sin 2s +0.159    con 2s +0.153    dif -0.006
+  6M20 vs 6THA   sin 2s +0.316    con 2s +0.348    dif +0.031
+
+Tabla 10  bootstrap pareado (10.000, semilla 1)
+  Huang 6M2L vs 6THA  sin 2s: -0.072  IC [-0.304, +0.160]  p 0.5516
+  Huang 6M2L vs 6THA  con 2s: -0.070  IC [-0.296, +0.155]  p 0.5462
+  Huang 6M20 vs 6THA  sin 2s: +0.179  IC [-0.050, +0.409]  p 0.1224
+  Huang 6M20 vs 6THA  con 2s: +0.193  IC [-0.029, +0.421]  p 0.0870
+
+Tabla 11  parcial(-puntaje, pEC50 | atomos pesados, clogP)
+  receptor   sin 2s (p)          con 2s (p)
+  6M2L      -0.244 (0.0912)     -0.258 (0.0704)
+  6M20      +0.322 (0.0239)     +0.316 (0.0256)
+  6THA      +0.336 (0.0182)     +0.311 (0.0278)
+  7CRZ      +0.432 (0.0020)     +0.414 (0.0028)
+  4ZW9      +0.407 (0.0037)     +0.395 (0.0045)
+  orden por desempeno, sin 2s: 7CRZ > 4ZW9 > 6THA > 6M20 > 6M2L
+  orden por desempeno, con 2s: 7CRZ > 4ZW9 > 6M20 > 6THA > 6M2L
+
+Tendencia de resolucion (EXPLORATORIA, n = 5 receptores)
+  orden por resolucion, mejor primero: 4ZW9 > 7CRZ > 6THA > 6M20 > 6M2L
+  sin 2s: rho = -0.90   p asintotico 0.0374   p EXACTO 2 colas 0.0833 (10/120)
+  con 2s: rho = -0.80   p asintotico 0.1041   p EXACTO 2 colas 0.1333 (16/120)
+  p exacto mas pequeno posible con n = 5: 0.0167
+  NOTA: con n = 5 el p asintotico no es fiable. El que se reporta es el exacto.
+
+Controles triviales
+  sin 2s: rho(atomos pesados, pEC50) +0.106 (p 0.461)   rho(clogP, pEC50) +0.284 (p 0.043)
+  con 2s: rho(atomos pesados, pEC50) +0.084 (p 0.551)   rho(clogP, pEC50) +0.257 (p 0.066)
+
+==============================================================================
+fin: 2026-12-11 15:05:34   duracion total 52.2 min
+El analisis primario del paper sigue siendo n = 56/51.
+De aqui sale solo la frase de sensibilidad. Log: C:\Users\USUARIO\Desktop\PfHT1_paper\produccion\log_2s_huang.txt
+==============================================================================

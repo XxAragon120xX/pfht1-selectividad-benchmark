@@ -28,6 +28,7 @@ def modo1_dockeado(rec):
     for l in open(f):
         if l.startswith("REMARK VINA RESULT"): return float(l.split()[3])
 
+RESUMEN = {}
 os.makedirs("salidas", exist_ok=True)
 print("=" * 72)
 print("PUNTAJE DE LA POSE CRISTALOGRAFICA FRENTE A LA ENCONTRADA")
@@ -55,6 +56,7 @@ for rec in ("6M2L", "7CRZ"):
     print(f"  pose cristalografica, tal cual     : {s_tal_cual}")
     print(f"  pose cristalografica, minimizada   : {s_min}")
     print(f"  pose que el docking encontro (m1)  : {s_dock}")
+    RESUMEN[rec] = (s_min, s_dock)
     if s_min is not None and s_dock is not None:
         d = s_min - s_dock
         if d > 0.5:
@@ -65,6 +67,15 @@ for rec in ("6M2L", "7CRZ"):
             v = "empate tecnico (menos de 0.5 kcal/mol): la funcion no las distingue"
         print(f"  diferencia (minimizada - encontrada): {d:+.2f} kcal/mol")
         print(f"  --> {v}")
+
+with open("puntajes_pose_cristalina.csv","w") as fh:
+    fh.write("receptor,proteina,cristal_min,dock_modo1,diferencia,diagnostico\n")
+    for rec, prot in (("6M2L","PfHT1"),("7CRZ","hGLUT3")):
+        sm, sd = RESUMEN[rec]
+        d = sm - sd
+        fh.write("%s,%s,%.3f,%.3f,%.2f,%s\n" % (
+            rec, prot, sm, sd, d, "puntuacion" if d > 0 else "muestreo"))
+print("\nescrito puntajes_pose_cristalina.csv (lo lee scripts/figura_controles_redocking.py)")
 
 print("\nNota: la referencia es el anomero alfa y lo dockeado fue el beta.")
 print("Para la comparacion de puntajes eso es correcto: se puntua lo que esta en el cristal.")

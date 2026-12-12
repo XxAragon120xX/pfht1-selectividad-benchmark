@@ -32,3 +32,45 @@ datos/compuestos_propios_verificacion.md
 # --- Notas de trabajo internas (incluyen acceso al cluster) ---
 CONTEXTO_NUEVO_CHAT.md
 LEEME.md
+
+# --- Salidas crudas nuevas (10 dic): van a Zenodo, como las demas ---
+controles/salidas_anomero/
+controles/salidas_exh128/
+controles/enantiomeros/salidas/
+produccion/salidas_exh128/
+produccion/salidas_exh64/
+
+# --- Archivo maestro de estado: notas internas, incluye acceso al cluster ---
+RESUMEN.md
+RESUMEN_antes_10dic.md
+
+# --- Llevan dentro el texto del manuscrito sin publicar ---
+scripts/armar_manuscrito_v2.py
+scripts/armar_manuscrito_selectividad.py
+scripts/aplicar_correccion.py
+scripts/ajustar_texto_swap.py
+scripts/cerrar_pendiente_ic50.py
+
+# --- Correspondencia sin enviar ---
+datos/borrador_correo_ortiz.md
+
+# --- Respaldos ---
+*.bak
+*.bak_*
+
+# --- Salidas crudas de las repreparaciones y del 2s (12 dic): van a Zenodo ---
+produccion/reprep7/salidas/
+produccion/reprep2024/salidas/
+produccion/salidas_2s/
+
+# --- Lleva dentro el texto del manuscrito sin publicar (copia de la version completa) ---
+scripts/armar_manuscrito_v2_COMPLETA.py
+
+# --- Intermedios de PyMOL: los paneles finales si van, estos no ---
+figuras/_tmp_bolsillos/
+figuras/_tmp_conformeros/
+figuras/_tmp_mecanismo/
+
+# --- Notas de trabajo internas ---
+_to_delete/
+figuras/revision/

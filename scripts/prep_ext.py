@@ -11,7 +11,7 @@ RAW = "../raw_pdb"
 # Los compuestos propios que esta serie incluia se reservan para otro
 # trabajo sin publicar y sus estructuras no se depositan. El diccionario
 # queda vacio a proposito: el bucle que lo recorre simplemente no itera.
-MINE = {}  # retirados: se reservan para otro trabajo
+MINE = {}
 # ---------------- ligandos ----------------
 def prep_lig(name, smi, outdir):
     mol = Chem.MolFromSmiles(smi)

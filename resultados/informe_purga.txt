@@ -1,0 +1,15 @@
+Purga de los compuestos propios de la historia publica
+============================================================
+
+commits antes: 7   despues: 7
+verificacion: limpio, sin rastros en ningun blob
+fechas conservadas: si
+
+mapa de SHA (el de la Tabla 1 es el mas antiguo):
+  3c727c4 -> feb99d2  2026-12-05T11:50:33-05:00  Pre-especificacion, datos y analisis del benchmark de selectividad PfHT1 frente a GLUT1
+  6cf1035 -> dde4b37  2026-12-08T14:46:00-05:00  Corrige IC de Wilson y p binomial en resultado_fase1
+  5934e75 -> 9692334  2026-12-10T18:39:05Z  Corrige las filas 5 y 6 de Ortiz (verificadas contra ChEMBL) y rehace el analisis
+  77fadcd -> 8c267ea  2026-12-11T05:12:10-05:00  Criterio congelado y nula de ruido de semilla para el experimento de repreparacion
+  4034d1c -> e14c6b2  2026-12-11T05:35:36-05:00  Retira los compuestos propios del deposito publico: se reservan para otro trabajo
+  5f00f4d -> ec469ae  2026-12-11T05:39:08-05:00  Adenda del criterio: como se lee la tercera preparacion, congelada antes de correrla
+  1a90830 -> 52f66b2  2026-12-11T19:12:00-05:00  Criterio congelado del test de geometria inicial, antes de calcular

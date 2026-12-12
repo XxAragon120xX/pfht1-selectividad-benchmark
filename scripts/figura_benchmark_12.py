@@ -23,7 +23,7 @@ from scipy.stats import spearmanr
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from estilo_figuras import GRIS, META, NEGRO, TRAMA, aplicar  # noqa: E402
+from estilo_figuras import escribir_leyenda, GRIS, META, NEGRO, TRAMA, aplicar  # noqa: E402
 
 SALIDA = RAIZ / "figuras" / "benchmark_12_combinaciones.png"
 PFHT1 = ["6M2L", "6M20"]
@@ -88,9 +88,9 @@ def main():
     a.scatter(t["rho"], ypos, s=tam, color=color, zorder=3)
     a.set_xlim(-0.62, 0.42)
     a.set_xticks(np.arange(-0.6, 0.41, 0.2))
-    a.set_xlabel("Spearman $\\rho$ (Delta frente a log$_{10}$ SI)\n"
-                 "$\\leftarrow$ zona en que el metodo funcionaria")
-    a.text(UMBRAL_RHO + 0.025, len(t) - 0.75, "umbral $\\rho \\leq -0.5$",
+    a.set_xlabel("Spearman $\\rho$ ($\\Delta$ vs log$_{10}$ SI)\n"
+                 "$\\leftarrow$ region in which the method would work")
+    a.text(UMBRAL_RHO + 0.025, len(t) - 0.75, "threshold $\\rho \\leq -0.5$",
            color=META, fontsize=7, ha="left", va="center")
     a.text(-0.125, 1.02, "a", transform=a.transAxes, fontsize=10,
            fontweight="bold", ha="left", va="bottom")
@@ -101,11 +101,11 @@ def main():
     b.hlines(ypos, 0, t["signo"], color=color, lw=3.0, zorder=2)
     b.set_xlim(0, 18.6)
     b.set_xticks([0, 9, 13, 18])
-    b.set_xlabel(f"Acierto de signo (de {n} compuestos)\n"
-                 "$\\rightarrow$ zona en que el metodo funcionaria")
-    b.text(AZAR_SIGNO, -0.6, "azar", color=META, fontsize=7, ha="center",
+    b.set_xlabel(f"sign agreement (of {n} compounds)\n"
+                 "$\\rightarrow$ region in which the method would work")
+    b.text(AZAR_SIGNO, -0.6, "chance", color=META, fontsize=7, ha="center",
            va="bottom")
-    b.text(UMBRAL_SIGNO + 0.25, -0.6, "umbral", color=META, fontsize=7,
+    b.text(UMBRAL_SIGNO + 0.25, -0.6, "threshold", color=META, fontsize=7,
            ha="left", va="bottom")
     b.text(-0.05, 1.02, "b", transform=b.transAxes, fontsize=10,
            fontweight="bold", ha="left", va="bottom")
@@ -119,11 +119,24 @@ def main():
     for ax in (a, b):
         ax.tick_params(axis="y", length=0)
 
-    fig.text(0.012, 0.975, "Ninguna de las 12 combinaciones predice la "
-             "selectividad medida", fontsize=9, va="top")
-    fig.text(0.012, 0.015, f"n = {n}; exhaustividad 16, 3 semillas; "
-             "en negrita, el desenlace primario pre-especificado",
-             fontsize=7, color=META)
+    # Sin titulo ni pie dentro de la figura: van en la leyenda.
+    escribir_leyenda(
+        "Figure B. None of the twelve protocol combinations predicts measured "
+        "selectivity.",
+        ["**a**, Spearman ρ between the score difference and log10 of the "
+         "measured selectivity ratio, for every combination of PfHT1 model "
+         "(6M2L, 6M20), human transporter (hGLUT1 6THA, hGLUT3 7CRZ and 4ZW9) "
+         "and scoring function (Vina, Vinardo). The shaded band is the "
+         "pre-specified success region, ρ ≤ −0.5; no combination enters it.",
+         "**b**, the same twelve combinations by sign agreement, against "
+         "chance (9 of %d) and the pre-specified threshold (13 of %d). The "
+         "best reaches 10." % (n, n)],
+        "n = %d compounds with a defined selectivity ratio; exhaustiveness 16, "
+        "three docking seeds, scores averaged over seeds. The pre-specified "
+        "primary outcome is set in bold. Twelve combinations are reported to "
+        "show that the null is not one unlucky protocol choice; no correction "
+        "for multiplicity is needed, because none is significant in either "
+        "direction." % n)
     fig.tight_layout(rect=(0, 0.05, 1, 0.93))
     SALIDA.parent.mkdir(exist_ok=True)
     fig.savefig(SALIDA)

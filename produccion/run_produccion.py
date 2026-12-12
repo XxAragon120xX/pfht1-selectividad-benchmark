@@ -22,6 +22,16 @@ LIG_O  = os.path.join(RAIZ, "ortiz_prep")                     # ORT1..ORT21
 SEMILLAS = [1, 2, 3]
 NPROC  = max(1, (os.cpu_count() or 8) - 1)
 
+# Chequeo de integridad antes de dockear. Existe porque una colision de nombres
+# insensible a mayusculas (2s de Huang / 2S propio) hizo que un compuesto nunca se
+# dockeara y sus puntajes fueran de otro. Saltarlo: python run_produccion.py --sin-chequeo ...
+if "--sin-chequeo" not in sys.argv:
+    sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+    from chequeo_integridad import chequear
+    chequear(duro=True)
+else:
+    print("AVISO: chequeo de integridad omitido a peticion.")
+
 ORTIZ = [f"ORT{i}" for i in range(1, 22)]
 HUANG = [l.strip() for l in open(os.path.join(RAIZ, "docking_local", "ligand_list.txt")) if l.strip()]
 
@@ -35,8 +45,17 @@ FASES = {
 }
 
 def ruta_lig(n):
-    p = os.path.join(LIG_O, n + ".pdbqt")
-    return p if os.path.exists(p) else os.path.join(LIG_H, n + ".pdbqt")
+    """Resuelve el id del ligando a su archivo, admitiendo prefijo de conjunto
+    (H_ Huang, P_ propios). El id es el que va al CSV; el archivo puede ir prefijado
+    para que dos ids que solo difieran en mayusculas no compartan archivo."""
+    from chequeo_integridad import ALIAS, PREFIJOS
+    nombres = ([ALIAS[n]] if n in ALIAS else []) + [pref + n for pref in PREFIJOS]
+    for carpeta in (LIG_O, LIG_H):
+        for nm in nombres:
+            p = os.path.join(carpeta, nm + ".pdbqt")
+            if os.path.exists(p):
+                return p
+    return os.path.join(LIG_H, n + ".pdbqt")   # deja que Vina de el error con el nombre
 
 def caja(rec):
     return dict(x.strip().split("=") for x in open(os.path.join(RECDIR, f"{rec}_box.txt")) if "=" in x)
@@ -64,7 +83,7 @@ def trabajo(t):
         if os.path.exists(out): os.remove(out)
         return t, "TIMEOUT"
 
-args = sys.argv[1:] or ["1"]
+args = [x for x in sys.argv[1:] if x != "--sin-chequeo"] or ["1"]
 fases = list(FASES) if "todo" in args else [int(a) for a in args]
 
 for nf in fases:
