@@ -77,3 +77,8 @@ figuras/revision/
 
 # --- Auditoria de las filas del compuesto propio 2S: no va al deposito publico ---
 produccion/auditoria_filas_2S_propio.csv
+
+# --- Llevan dentro el texto del manuscrito sin publicar (misma regla que el generador) ---
+scripts/arreglos_revision3.py
+scripts/aplicar_tabla1_tras_purga.py
+scripts/arreglos_fiabilidad.py
