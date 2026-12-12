@@ -74,3 +74,6 @@ figuras/_tmp_mecanismo/
 # --- Notas de trabajo internas ---
 _to_delete/
 figuras/revision/
+
+# --- Auditoria de las filas del compuesto propio 2S: no va al deposito publico ---
+produccion/auditoria_filas_2S_propio.csv

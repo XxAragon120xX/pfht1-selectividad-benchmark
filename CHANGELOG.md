@@ -60,3 +60,42 @@ aprendida; y un estudio estructural de los sitios de unión de los cinco recepto
 que necesita una superposición independiente de secuencia validada contra el sitio
 (el primer intento colocó los dos transportadores humanos a más de 20 Å del sitio y
 se descartó en vez de reportarse).
+
+## Tabla canonica de puntajes (12 dic 2026)
+
+El deposito lleva **una** tabla de puntajes, no dos. Las 2.370 corridas estaban
+repartidas en dos archivos: `produccion/puntajes_largo.csv` (2.340 filas, 78
+ligandos) y `produccion/puntajes_2s_huang.csv` (las 30 del compuesto recuperado
+de la Seccion 2.7). Quien descargara la tabla larga contaba 2.340, no las 2.370
+que declara el manuscrito.
+
+`scripts/tabla_canonica.py` genera `produccion/puntajes_canonica.csv` a partir de
+las dos fuentes, que **quedan intactas**: el script no sobrescribe nada, asi que
+ningun analisis existente cambia y ningun script que asierte el tamano de la
+tabla larga se rompe. El esquema es largo, una fila por corrida, con `batch` para
+distinguir el lote (`production` / `recovered_2s`), de modo que la desviacion de
+la Seccion 2.7 es visible en los propios datos y el analisis de sensibilidad sin
+ese compuesto se obtiene filtrando.
+
+Guardias que corren antes de escribir: 2.370 filas, 79 ligandos (21 primary, 57
+secondary, 1 reference), las cinco combinaciones de receptor x funcion x semilla
+completas para cada ligando, sin duplicados, todos los puntajes numericos, y
+ninguno de los compuestos reservados presente.
+
+`batch_date` va vacia para el lote de produccion a proposito: nunca se registro
+la fecha por corrida, y la fecha de modificacion del csv es del 11 dic, cuando se
+le quitaron los compuestos reservados, no de cuando se corrio. La ventana de las
+fases esta en la Tabla 1 del manuscrito.
+
+SHA-256:
+
+| archivo | suma |
+|---|---|
+| `produccion/puntajes_largo.csv` | `72ca2a90bcbcef9de5a92bbe7ad969c07fb3d60bcbf999a14aea2c095691bf34` |
+| `produccion/puntajes_2s_huang.csv` | `2141613cb63ef1b9c3215996a8eb4f83a487c41a2936ac1f1a79b35c9e74ea46` |
+| `produccion/puntajes_canonica.csv` | `c1166838bf815ffe92afe7ff4f504964d0310fd4418a6d557d79a57e86c22604` |
+
+Las 30 filas que antes llevaban la etiqueta `2s` eran del compuesto propio 2S y
+no entran en la tabla canonica, coherente con que el articulo dice que esas 150
+corridas no se depositan. Quedan en
+`produccion/auditoria_filas_2S_propio.csv`, **fuera del repositorio**.
