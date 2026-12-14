@@ -1,21 +1,30 @@
-MIT License
-
-Copyright (c) 2026 Daniel Aragon Giraldo, Paula S. Cappellari, Cristian C. Villa
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+#### 2. `CITATION.cff` (archivo estándar de GitHub para que aparezca el botón *"Cite this repository"* con todos los autores)
+```yaml
+cff-version: 1.2.0
+message: "If you use this benchmark dataset or code, please cite it as below."
+title: "Docking score differences between PfHT1 and human glucose transporters do not predict measured selectivity: a pre-specified retrospective benchmark"
+type: software
+authors:
+  - family-names: "Aragon Giraldo"
+    given-names: "Daniel"
+    affiliation: "Grupo de Investigación en Fisicoquímica Aplicada y Computacional (GIFAC), Programa de Química, Universidad del Quindío, Armenia, Colombia"
+  - family-names: "Viedma"
+    given-names: "J. P."
+    affiliation: "Universidad del Quindío / Universidad del Valle, Colombia"
+  - family-names: "Cappellari"
+    given-names: "Paula S."
+    affiliation: "Research Institute for Energy Technologies and Advanced Materials (IITEMA-CONICET), National University of Río Cuarto (UNRC), Río Cuarto, Córdoba, Argentina"
+  - family-names: "Villa"
+    given-names: "Cristian C."
+    affiliation: "Grupo de Investigación en Fisicoquímica Aplicada y Computacional (GIFAC), Programa de Química, Universidad del Quindío, Armenia, Colombia"
+repository-code: "https://github.com/XxAragon120xX/pfht1-selectividad-benchmark"
+license: MIT
+date-released: 2026-12-13
+keywords:
+  - molecular docking
+  - PfHT1
+  - hGLUT1
+  - hGLUT3
+  - selectivity prediction
+  - retrospective benchmark
+  - Plasmodium falciparum
