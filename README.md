@@ -2,17 +2,15 @@
 
 **Preprint / Manuscript repository — Data, scripts, and analysis**
 
-![Graphical Abstract](figuras/graphical_abstract.png)
+![Graphical Abstract](figuras/graphical_abstract.jpeg)
 
 ## Authors & Affiliations
 
-**D. Aragon Giraldo**ᵃ, **J. P. Viedma**ᵃ, **Paula S. Cappellari**ᶜ, **Cristian C. Villa**ᵃ
+**D. Aragon Giraldo**ᵃ, **J. P. Viedma**ᵇ, **Paula S. Cappellari**ᶜ, **Cristian C. Villa**ᵃ
 
 * ᵃ *Grupo de Investigación en Fisicoquímica Aplicada y Computacional (GIFAC)*, Programa de Química, Facultad de Ciencias Básicas y Tecnologías, Universidad del Quindío, Armenia, Colombia.
 * ᵇ *Grupo de Investigación en Síntesis y Mecanismos de Reacción en Química Orgánica (SIMERQO)*, Departamento de Química, Facultad de Ciencias Naturales y Exactas, Universidad del Valle, A.A. 25360, Cali, Colombia.
 * ᶜ *Research Institute for Energy Technologies and Advanced Materials (IITEMA-CONICET)*, National University of Río Cuarto (UNRC), Río Cuarto, Córdoba, Argentina.
-
-*(Note: verify superscript affiliation for J. P. Viedma — `a` vs. `b` — to match the submitted manuscript).*
 
 ---
 
