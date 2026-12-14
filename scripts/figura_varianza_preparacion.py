@@ -183,17 +183,12 @@ def main():
         "Across the %d compounds the absolute difference in Δ between "
         "preparations, pooling both re-preparations, has a median of %.2f and a "
         "maximum of %.2f kcal mol−1, against a median of %.2f for the "
-        "seed-to-seed dispersion of Δ itself, which is the standard deviation "
-        "over three seeds propagated to a difference of two means and is "
-        "therefore smaller than the per-receptor dispersions quoted in Section "
-        "3.8. Taken one re-preparation at a time, as Section 3.8 reports them, "
-        "the medians are 0.16 and 0.47 kcal mol−1. The unit of "
-        "replication is the compound. The reading of this experiment, "
-        "including what each possible outcome would mean, was fixed in writing "
-        "and committed to the public repository before any of these scores was "
-        "read (Section 2.7). What makes the geometries differ is not resolved: "
-        "a pre-specified test of internal strain against the movement in Δ was "
-        "null on all 21 compounds (Section 3.8)."
+        "seed-to-seed dispersion of Δ itself. Both are propagated to Δ and are "
+        "therefore smaller than the per-receptor dispersions of Section 3.8, "
+        "which reports the two re-preparations separately. The unit of "
+        "replication is the compound. The reading of this experiment was fixed "
+        "in writing and committed to the public repository before any of these "
+        "scores was read (Section 2.7)."
         % (len(orden), dif.median(), dif.max(), ruido.median()))
 
     fig.savefig(SALIDA)

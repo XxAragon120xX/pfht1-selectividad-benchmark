@@ -82,3 +82,32 @@ produccion/auditoria_filas_2S_propio.csv
 scripts/arreglos_revision3.py
 scripts/aplicar_tabla1_tras_purga.py
 scripts/arreglos_fiabilidad.py
+scripts/arreglos_diferencia_t11.py
+
+# --- Zip del deposito, se regenera con git archive ---
+pfht1-selectividad-benchmark-*.zip
+scripts/cerrar_pend_deposito.py
+
+# --- Bitacora: notas internas, incluye acceso al cluster ---
+BITACORA.md
+
+# notas internas de gestion, no van al repositorio publico
+correo_github_support.md
+datos/borrador_correo_owoloye.md
+
+# --- 13 dic: trampa 28. Scripts con TEXTO DEL MANUSCRITO dentro.
+# Decision 2 (cerrada el 12 dic): el texto del manuscrito NO va al repositorio publico.
+scripts/insertar_citas_jcamd.py
+
+# --- 13 dic: trampa 29. Nombra por id los compuestos reservados.
+CORRECCION_HUANG.md
+
+# --- 13 dic: notas internas de gestion
+decisiones_revision_a_d.md
+
+# --- 13 dic: zip del deposito ya extraido, se regenera con git archive
+pfht1-selectividad-benchmark-v1.0.0/
+
+# --- 13 dic: basura de un pipe mal cerrado; uno lleva ids reservados dentro
+ubprocess
+ableLog*

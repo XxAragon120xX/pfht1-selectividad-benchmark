@@ -1,0 +1,36 @@
+PRUEBA DE DIFERENCIA PARA 6M2L EN LA TABLA 11
+punto (a) de la revision externa del 11 dic
+
+n = 52 compuestos sin censurar   10000 remuestreos   semilla 1
+estadistico: parcial(-puntaje, pEC50 | HAC, clogP)
+pareado por compuesto; controles recalculados en cada replica;
+IC por percentiles, igual que la Tabla 10
+
+Tabla 11 recalculada aqui (tiene que coincidir con el manuscrito):
+  6M2L   -0.258  (p 0.0704)   resolucion 3.70 A
+  6M20   +0.316  (p 0.0256)   resolucion 2.60 A
+  6THA   +0.311  (p 0.0278)   resolucion 2.40 A
+  7CRZ   +0.414  (p 0.0028)   resolucion 2.30 A
+  4ZW9   +0.395  (p 0.0045)   resolucion 1.50 A
+
+DIFERENCIAS: parcial(6M2L) - parcial(otro)
+
+otro        dif    resta               IC95 p nominal    p Holm
+6M20     -0.574   -0.574  [-0.854, -0.250]    0.0002    0.0008
+6THA     -0.569   -0.569  [-0.866, -0.249]    0.0002    0.0008
+7CRZ     -0.672   -0.672  [-1.031, -0.256]    0.0014    0.0028
+4ZW9     -0.653   -0.653  [-1.044, -0.211]    0.0032    0.0032
+
+La columna 'resta' es la diferencia de dos entradas de la Tabla 11, o
+sea comprobable a mano; coincide con 'dif' por construccion.
+
+significativas al 0.05: 4 de 4 nominal, 4 de 4 con Holm
+nominal y Holm COINCIDEN en el veredicto
+
+COMO ESCRIBIRLO
+  Las cuatro diferencias son significativas. La afirmacion queda
+  sostenida por una prueba de diferencia y no por la falacia.
+
+  En los tres casos: declarar en Metodos el pareado, el recalculo de
+  controles, el percentil frente al BCa del primario, y que hay cuatro
+  comparaciones con el p nominal y el de Holm a la vista.
