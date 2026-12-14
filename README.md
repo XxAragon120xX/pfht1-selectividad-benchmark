@@ -2,7 +2,7 @@
 
 **Preprint / Manuscript repository — Data, scripts, and analysis**
 
-![Graphical Abstract](figuras/graphical_abstract.jpeg)
+![Graphical Abstract](figuras/graphical_abstract.png)
 
 ## Authors & Affiliations
 
