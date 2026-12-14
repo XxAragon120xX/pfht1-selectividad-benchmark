@@ -1,58 +1,70 @@
-# ¿Predice el docking la selectividad por PfHT1 frente a GLUT1 humano?
+# Docking score differences between PfHT1 and human glucose transporters do not predict measured selectivity: a pre-specified retrospective benchmark
 
-Benchmark retrospectivo pre-especificado. Datos, scripts y análisis.
+**Preprint / Manuscript repository — Data, scripts, and analysis**
 
-**Estado: en curso. Este repositorio aún no acompaña a un artículo publicado.**
+![Graphical Abstract](figuras/graphical_abstract.png)
 
-## Por qué existe este repositorio
+## Authors & Affiliations
 
-Las afirmaciones computacionales de selectividad por el transportador de hexosas
-de *Plasmodium falciparum* (PfHT1) frente a sus ortólogos humanos se hacen de
-forma rutinaria como una diferencia entre puntajes de docking, y nunca se han
-contrastado con selectividad medida. Aquí se contrastan.
+**D. Aragon Giraldo**ᵃ, **J. P. Viedma**ᵃ, **Paula S. Cappellari**ᶜ, **Cristian C. Villa**ᵃ
 
-## Pre-especificación
+* ᵃ *Grupo de Investigación en Fisicoquímica Aplicada y Computacional (GIFAC)*, Programa de Química, Facultad de Ciencias Básicas y Tecnologías, Universidad del Quindío, Armenia, Colombia.
+* ᵇ *Grupo de Investigación en Síntesis y Mecanismos de Reacción en Química Orgánica (SIMERQO)*, Departamento de Química, Facultad de Ciencias Naturales y Exactas, Universidad del Valle, A.A. 25360, Cali, Colombia.
+* ᶜ *Research Institute for Energy Technologies and Advanced Materials (IITEMA-CONICET)*, National University of Río Cuarto (UNRC), Río Cuarto, Córdoba, Argentina.
 
-`preespecificacion_v1.1.md` fija el desenlace primario, los umbrales y el plan de
-análisis. **Cronología, declarada con honestidad:**
+*(Note: verify superscript affiliation for J. P. Viedma — `a` vs. `b` — to match the submitted manuscript).*
 
-| cuándo | qué |
+---
+
+## Motivation
+
+Computational selectivity claims for the *Plasmodium falciparum* hexose transporter (**PfHT1**) over human orthologues (**hGLUT1** and **hGLUT3**) are routinely made by taking the difference between docking scores ($\Delta\text{Score}$) computed in the two targets, yet this metric had never been benchmarked against paired experimental selectivity ratios. This repository provides the pre-specified analysis, curated datasets, redocking controls, and reproducible scripts testing that claim.
+
+## Pre-specification & Transparent Chronology
+
+`preespecificacion_v1.1.md` froze the primary endpoint, decision thresholds, and statistical analysis plan **prior to running any docking calculations on the primary selectivity dataset**:
+
+| Timestamp (2026) | Milestone |
 |---|---|
-| 1 dic 2026 | Conjunto de Huang ya dockeado en 4 receptores (estudio anterior) |
-| 1 dic 2026 | Conjunto de selectividad de Ortiz ensamblado, **sin dockear** |
-| 2 dic 2026, 17:03 / 17:15 | Pre-especificación v1 / v1.1 escritas |
-| 2 dic 2026, 17:29 | Primera corrida (controles de redocking) |
-| después | Fase 1: primer docking del conjunto de Ortiz |
+| Dec 1 | Huang *et al.* potency set docked across 4 receptors (prior study) |
+| Dec 1 | Ortiz *et al.* paired selectivity set curated (**undocked**) |
+| Dec 2, 17:03 / 17:15 | Pre-specification v1 / v1.1 written and frozen |
+| Dec 2, 17:29 | First execution (redocking controls) |
+| Subsequent phases | Production docking across 5 crystal structures, 3 preparation protocols, 2 scoring functions, and 3 random seeds (2,370 runs) |
 
-La pre-especificación es anterior a todo docking del conjunto de Ortiz, que es el
-que sostiene el desenlace primario. Los resultados de Huang en cuatro receptores
-**sí se conocían** al escribirla y pudieron informar la elección de 6M2L como
-receptor primario. Esto no es un registro previo (*registered report*): es una
-pre-especificación con una marca temporal verificable a partir de este
-repositorio.
+Results for the Huang dataset across four receptors were known when drafting the pre-specification and informed the selection of **6M2L** as the primary PfHT1 receptor. Therefore, this work constitutes a pre-specified retrospective benchmark with a verifiable repository timestamp rather than a registered report.
 
-## Organización
+## Repository Structure
 
-| carpeta | contenido |
+| Directory | Contents |
 |---|---|
-| `datos/` | Conjuntos de compuestos con actividad medida y su verificación contra las fuentes |
-| `produccion/` | Scripts de docking y resultados por fase; `puntajes_largo.csv` reúne 1.002 corridas |
-| `controles/` | Controles de redocking, RMSD con corrección de simetría, hallazgo del anómero |
-| `ortiz_prep/` | Preparación de ligandos y receptores, verificación de la caja |
-| `figuras/` | Figuras del manuscrito |
-| `scripts/` | Utilidades compartidas |
+| `datos/` | Curated compound sets with measured bioactivity ($IC_{50}$, $EC_{50}$, $SI$) and source verification against primary literature and ChEMBL |
+| `produccion/` | Docking scripts and aggregated phase results (`puntajes_largo.csv`) across receptor pairs and scoring functions |
+| `controles/` | Redocking controls, symmetry-corrected heavy-atom RMSD calculations (`spyrmsd`), anomer checks, and crystal-pose rescoring |
+| `ortiz_prep/` | Ligand and receptor preparation workflows and binding-box verification |
+| `docking_local/` | Aligned docking receptor structures used for reproducible coordinate frames |
+| `figuras/` | Publication-ready figures (300–400 DPI), Graphical Abstract, and auto-generated figure captions (`figuras/leyendas/`) |
+| `scripts/` | Shared plotting/PyMOL style modules, figure generators, and manuscript assembly scripts |
 
-Las salidas crudas de docking (~2.000 archivos) no están en git; se depositan en
-Zenodo con el resto.
+> **Note on raw trajectories:** Raw docking output files (~2,000+ `.pdbqt` poses) are excluded from Git tracking and archived alongside the frozen release on Zenodo.
 
-## Resultado principal
+## Key Findings
 
-El desenlace primario es nulo: ρ = −0,039 entre la diferencia de puntajes y
-log₁₀ del índice de selectividad (n = 18). Las doce combinaciones de receptor y
-función de puntuación son nulas. Dos descriptores triviales tampoco predicen la
-selectividad, de modo que el fallo no es una tarea fácil mal hecha.
+1. **Null primary endpoint:** Across the balanced Ortiz *et al.* dataset ($n = 18$ compounds with defined $SI = IC_{50,\text{hGLUT1}}/IC_{50,\text{PfHT1}}$, spanning 3.23 orders of magnitude), $\Delta\text{Score}$ shows no correlation with $\log_{10}\text{SI}$ ($\rho = -0.039$, 95% CI $[-0.459, +0.421]$) and fails sign-agreement thresholds ($8/18$ vs. $\ge 13/18$ pre-specified).
+2. **Consistent across all 12 receptor/scoring combinations:** Evaluating all pairings of PfHT1 (`6M2L`, `6M20`) and human orthologues (`6THA`, `7CRZ`, `4ZW9`) with AutoDock Vina and Vinardo yields $\rho \in [-0.077, +0.298]$, with no protocol reaching statistical or practical utility.
+3. **Mechanistic diagnosis (Scoring vs. Sampling failure):** Redocking controls distinguish valid glucose redocking in PfHT1 (`6M20`, $\text{RMSD} \approx 1.0\text{ \AA}$) from **scoring failure** for C3361 in PfHT1 (`6M2L`, $\Delta E > 0$ favoring an incorrect pose) and **sampling failure** for C3361 in hGLUT3 (`7CRZ`, where the induced sub-pocket is absent).
 
-## Licencia
+## Reproducing the Figures
 
-Código bajo MIT. Datos derivados de literatura publicada; cada fuente se cita en
-`datos/`.
+All figures are generated programmatically without manual number entry:
+
+```bash
+# Data figures (matplotlib, Times New Roman, 400 DPI)
+python scripts/figura_selectividad.py
+python scripts/figura_benchmark_12.py
+python scripts/figura_sesgo_y_resolucion.py
+python scripts/figura_controles_redocking.py
+
+# 3D structural panels (requires PyMOL, RDKit, and spyrmsd)
+python scripts/figura_mecanismo_3d.py
+python scripts/figura_varianza_preparacion.py
