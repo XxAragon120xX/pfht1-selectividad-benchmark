@@ -1,0 +1,20 @@
+PANEL DE DESCRIPTORES  (RDKit 2026.09.3, semilla 1, 10000 remuestreos BCa)
+criterio: controles/criterio_descriptores.md  (congelado en 9947773)
+post hoc respecto a la preespecificacion de diciembre
+
+descriptor                 rho        p   p Holm   IC95 BCa
+atomos pesados          -0.026    0.918    1.000   [-0.510, +0.494]
+peso molecular          +0.133    0.598    1.000   [-0.367, +0.586]
+cLogP Crippen           -0.164    0.514    1.000   [-0.637, +0.356]
+TPSA                    +0.134    0.596    1.000   [-0.430, +0.594]
+enlaces rotables        +0.087    0.732    1.000   [-0.459, +0.583]
+donadores de puente     -0.476    0.046    0.367   [-0.800, +0.089]
+aceptores de puente     +0.358    0.145    0.871   [-0.152, +0.717]
+anillos aromaticos      -0.377    0.123    0.859   [-0.736, +0.168]
+
+  referencia, Delta-score primario: rho -0.031
+  mayor |rho| del panel: donadores de puente (-0.476, p Holm 0.367)
+  alcanzan |rho|>=0.50 con p Holm<0.05: ninguno
+  superan en magnitud al Delta-score: 7 de 8
+
+  Ningun intervalo excluye el cero: el panel no identifica ningun predictor.

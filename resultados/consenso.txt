@@ -1,0 +1,28 @@
+CONSENSO ENTRE PROTOCOLOS  (semilla 1, 10000 remuestreos BCa)
+criterio: controles/criterio_consenso.md  (congelado en 9947773)
+apendice: controles/criterio_consenso_apendice.md
+
+Las doce combinaciones individuales
+  vina|6M2L|6THA         rho -0.031  p 0.903  signo  8/18
+  vina|6M2L|7CRZ         rho +0.022  p 0.932  signo 10/18
+  vina|6M2L|4ZW9         rho +0.150  p 0.553  signo  7/18
+  vina|6M20|6THA         rho +0.189  p 0.453  signo  9/18
+  vina|6M20|7CRZ         rho -0.110  p 0.663  signo  9/18
+  vina|6M20|4ZW9         rho +0.045  p 0.858  signo  9/18
+  vinardo|6M2L|6THA      rho -0.005  p 0.984  signo  8/18
+  vinardo|6M2L|7CRZ      rho +0.071  p 0.779  signo  9/18
+  vinardo|6M2L|4ZW9      rho +0.288  p 0.246  signo  7/18
+  vinardo|6M20|6THA      rho +0.090  p 0.723  signo  8/18
+  vinardo|6M20|7CRZ      rho -0.008  p 0.974  signo  9/18
+  vinardo|6M20|4ZW9      rho +0.045  p 0.858  signo  9/18
+
+  mejor rho -0.110 (vina|6M20|7CRZ) | peor rho +0.288 (vinardo|6M2L|4ZW9)
+  mejor signo 10/18 (vina|6M2L|7CRZ) | peor signo 7/18 (vina|6M2L|4ZW9)
+
+CONSENSO PRIMARIO: media sin pesos de los doce Delta-score
+  rho +0.250   IC95 BCa [-0.377, +0.692]   ancho 1.07
+  acierto de signo 8/18
+  umbrales preespecificados rho <= -0.50 o signo >= 13/18: no alcanzado
+
+CONSENSO SECUNDARIO (robustez): media de rangos
+  rho +0.217  p 0.387   (sin signo por construccion)
