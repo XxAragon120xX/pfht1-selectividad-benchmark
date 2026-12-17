@@ -6,11 +6,12 @@
 
 ## Authors & Affiliations
 
-**D. Aragon Giraldo**ᵃ, **J. P. Viedma**ᵇ, **Paula S. Cappellari**ᶜ, **Cristian C. Villa**ᵃ
+**D. Aragon Giraldo**ᵃ, **J. P. Viedma**ᵇ, **Pedro A. Guzmán-Cacua**ᶜ, **Paula S. Cappellari**ᵈ, **Cristian C. Villa**ᵃ
 
 * ᵃ *Grupo de Investigación en Fisicoquímica Aplicada y Computacional (GIFAC)*, Programa de Química, Facultad de Ciencias Básicas y Tecnologías, Universidad del Quindío, Armenia, Colombia.
 * ᵇ *Grupo de Investigación en Síntesis y Mecanismos de Reacción en Química Orgánica (SIMERQO)*, Departamento de Química, Facultad de Ciencias Naturales y Exactas, Universidad del Valle, A.A. 25360, Cali, Colombia.
-* ᶜ *Research Institute for Energy Technologies and Advanced Materials (IITEMA-CONICET)*, National University of Río Cuarto (UNRC), Río Cuarto, Córdoba, Argentina.
+* ᶜ *Grupo de Bioquímica Teórica (GBQT)*, Escuela de Química, Facultad de Ciencias, Universidad Industrial de Santander, Carrera 27 Calle 9, Bucaramanga, Colombia.
+* ᵈ *Research Institute for Energy Technologies and Advanced Materials (IITEMA-CONICET)*, National University of Río Cuarto (UNRC), Río Cuarto, Córdoba, Argentina.
 
 ---
 
