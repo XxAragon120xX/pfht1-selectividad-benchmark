@@ -32,6 +32,7 @@ import csv
 import itertools
 import os
 import sys
+import math
 
 import numpy as np
 import pandas as pd
@@ -74,6 +75,26 @@ def ok(nombre, docx, calc, tol=TOL, fmt="%+.4f"):
     return bien
 
 
+# Las cabeceras se normalizan antes de compararlas: la revision del 16 dic 2026
+# cambio la notacion del documento (Delta -> Delta_score, rho -> rho griega,
+# A -> angstrom, "Set" -> "Compound set") y eso dejo seis de las doce tablas sin
+# reconocer, con lo que el script moria en KeyError al llegar a la Tabla 8.
+# Se comparan formas normalizadas y se aceptan las dos redacciones.
+CAB_SET = ("Set", "Compound set")
+
+
+def ncab_texto(s):
+    return (s.replace("\u2212", "-").replace("\u03c1", "rho")
+             .replace("\u0394score", "Delta").replace("\u00c5", "A"))
+
+
+def ncab(s):
+    s = s.replace("\n", " ").replace("\u2212", "-")
+    s = s.replace("\u0394score", "Delta").replace("\u0394", "Delta")
+    s = s.replace("\u03c1", "rho").replace("\u00c5", "A")
+    return " ".join(s.split()).strip()
+
+
 def num(s):
     s = s.strip().replace("+", "").replace("−", "-")
     if s.startswith("<"):
@@ -87,11 +108,12 @@ def num(s):
 # ---------------------------------------------------------------- datos
 doc = Document(DOCX)
 tablas = {}
+tablas_nuevas = {}
 for tb in doc.tables:
-    cab = [c.text.strip() for c in tb.rows[0].cells]
+    cab = [ncab(c.text) for c in tb.rows[0].cells]
     filas = [[c.text.strip() for c in r.cells] for r in tb.rows[1:]]
     clave = None
-    if cab[:2] == ["Control", "RMSD mode 1 (3 seeds) / A"]:
+    if cab[0] == "Control" and any(c.startswith("RMSD") for c in cab):
         clave = 3
     elif cab[0] == "Receptor" and "Crystal pose, minimised" in cab:
         clave = 4
@@ -101,23 +123,34 @@ for tb in doc.tables:
         clave = 6
     elif cab[0] == "Predictor":
         clave = 7
-    elif cab[0] == "Set" and "6M2L 3.70 A" in cab:
-        clave = 8
-    elif cab[0] == "Set" and cab[1] == "PfHT1":
-        clave = 9
-    elif "Difference in rho" in cab:
+    elif any("Difference in rho" in c for c in cab):
         clave = 10
-    elif cab[0] == "Receptor" and "Partial rho" in cab:
+    elif cab[0] in CAB_SET and any("6M2L" in c and "3.70" in c for c in cab):
+        clave = 8
+    elif cab[0] in CAB_SET and cab[1] in ("PfHT1", "PfHT1 model"):
+        clave = 9
+    elif cab[0] == "Receptor" and any("Partial rho" in c for c in cab):
         clave = 11
-    elif cab[0] == "Receptor" and "Vina mean / max" in cab:
+    elif cab[0] == "Receptor" and any("Vina" in c and "mean / max" in c for c in cab):
         clave = 12
     elif cab[0] == "Component":
         clave = 13
+    # Tablas anadidas en la revision del 16 dic. Van en un dict aparte: la
+    # numeracion interna de arriba es heredada y su 5 es otra tabla.
+    if cab[0] == "Entry" and "SI" in cab:
+        tablas_nuevas["datos"] = filas
+    elif cab[0] == "Entry" and any("Minimum" in c for c in cab):
+        tablas_nuevas["poses"] = filas
+    elif cab[0] == "Pair":
+        tablas_nuevas["pares"] = filas
     elif cab[0] == "PDB":
         clave = 2
     if clave:
         tablas[clave] = filas
 texto = "\n".join(p.text for p in doc.paragraphs)
+# el cuerpo tambien cambio de notacion el 16 dic: se normaliza para que las
+# busquedas de cifras encuentren el menos tipografico y la rho griega
+texto = ncab_texto(texto)
 
 ort = list(csv.DictReader(open(os.path.join(RAIZ, "datos", "ortiz2015_pfht.csv"))))
 th = list(csv.DictReader(open(os.path.join(RAIZ, "datos", "th_series.csv"))))
@@ -165,6 +198,8 @@ print("VERIFICACION DEL MANUSCRITO CONTRA LOS DATOS")
 print("=" * 78)
 print("docx   : %s" % os.path.relpath(DOCX, RAIZ))
 print("tablas : %s" % ", ".join("T%d" % k for k in sorted(tablas)))
+if tablas_nuevas:
+    print("nuevas : %s" % ", ".join(sorted(tablas_nuevas)))
 print("Ortiz  : %d compuestos, %d con SI definido" % (len(ligs_o), len(analisis)))
 print("Huang  : %d compuestos" % len(huang))
 print("corridas en los CSV: %d" % n_corridas)
@@ -279,8 +314,9 @@ if 7 in tablas:
     pred = {"Heavy-atom count": np.array([hac_o[l] for l in analisis], float),
             "Molecular weight": np.array([mw_o[l] for l in analisis], float),
             "Delta-score (primary)": delta(analisis, "6M2L", "6THA")}
+    pred["Delta (primary)"] = pred["Delta-score (primary)"]
     for f in tablas[7]:
-        nombre = f[0]
+        nombre = ncab(f[0])
         if nombre not in pred:
             avisos.append("Tabla 7, fila %r no reconocida" % nombre)
             continue
@@ -537,6 +573,60 @@ if len(huang56) == len(huang) - 1:
                                          else "la cota es innecesariamente laxa"))
         print("      %-32s real %.4f  declarado %.3f  %s"
               % (et, v, decl, "OK" if bien else "MAL"))
+
+# ------------------------------------------- tabla de datos por compuesto
+if "datos" in tablas_nuevas:
+    print("\n-- tabla de datos por compuesto (18 filas)")
+    ic = {("ORT" + r["id"]): r for r in ort}
+    cols = [("IC50 PfHT", 2, lambda r, l: float(r["IC50_PfHT_uM"]), 0.006),
+            ("IC50 hGLUT1", 3, lambda r, l: float(r["IC50_GLUT1_uM"]), 0.006),
+            ("SI", 4, lambda r, l: float(r["SI_GLUT1_over_PfHT"]), 0.01),
+            ("log10 SI", 5, lambda r, l: math.log10(float(r["SI_GLUT1_over_PfHT"])), 0.006),
+            ("score 6M2L", 6, lambda r, l: med["vina"].loc[l, "6M2L"], 0.0006),
+            ("score 6THA", 7, lambda r, l: med["vina"].loc[l, "6THA"], 0.0006),
+            ("Delta-score", 8, lambda r, l: med["vina"].loc[l, "6M2L"] - med["vina"].loc[l, "6THA"], 0.0006)]
+    vistas = 0
+    for nom, j, f_, tol in cols:
+        peor = 0.0
+        for fila in tablas_nuevas["datos"]:
+            l = "ORT" + fila[0].strip()
+            if l not in ic:
+                continue
+            d_ = num(fila[j])
+            if d_ is None:
+                continue
+            peor = max(peor, abs(d_ - f_(ic[l], l)))
+            vistas += 1
+        ok("columna %s, desviacion maxima" % nom, peor, 0.0, tol, "%.4f")
+    if vistas != 7 * 18:
+        avisos.append("tabla de datos: %d celdas leidas, esperaba %d" % (vistas, 7 * 18))
+
+# ------------------------------------------- correlaciones dentro de cada transportador
+if "pares" in tablas_nuevas:
+    print("\n-- correlaciones dentro de cada transportador")
+    pic = lambda col: np.array([-math.log10(float(d[col]) * 1e-6) for d in
+                                [{k: v for k, v in r.items()} for r in ort
+                                 if ("ORT" + r["id"]) in analisis]])
+    hac = np.array([Chem.MolFromSmiles(r["smiles"].strip()).GetNumHeavyAtoms()
+                    for r in ort if ("ORT" + r["id"]) in analisis])
+    casos = {"6M2L": (-med["vina"].loc[analisis, "6M2L"].to_numpy(), "IC50_PfHT_uM"),
+             "6M20": (-med["vina"].loc[analisis, "6M20"].to_numpy(), "IC50_PfHT_uM"),
+             "6THA": (-med["vina"].loc[analisis, "6THA"].to_numpy(), "IC50_GLUT1_uM"),
+             "Heavy-atom": (hac.astype(float), "IC50_PfHT_uM")}
+    for fila in tablas_nuevas["pares"]:
+        et = [k for k in casos if k in fila[0]]
+        if not et:
+            avisos.append("tabla de pares: fila no reconocida: %s" % fila[0][:40])
+            continue
+        x, col = casos[et[0]]
+        r_ = spearmanr(x, pic(col))
+        ok("par %s, rho" % et[0], num(fila[1]), r_.statistic, 0.002)
+        ok("par %s, p" % et[0], num(fila[2]), r_.pvalue, 0.004, "%.4f")
+
+# ------------------------------------------- tabla de PoseBusters
+if "poses" in tablas_nuevas:
+    avisos.append("tabla de PoseBusters: no se re-deriva, porque las poses no estan en "
+                  "el deposito. Depositar las 36 del par primario la haria verificable.")
 
 # conteo de corridas
 for s in ("%d" % n_corridas, "{:,}".format(n_corridas)):

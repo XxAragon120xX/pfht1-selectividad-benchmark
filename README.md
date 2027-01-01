@@ -41,16 +41,20 @@ Results for the Huang dataset across four receptors were known when drafting the
 | `produccion/` | Docking scripts and aggregated phase results (`puntajes_largo.csv`) across receptor pairs and scoring functions |
 | `controles/` | Redocking controls, symmetry-corrected heavy-atom RMSD calculations (`spyrmsd`), anomer checks, and crystal-pose rescoring |
 | `ortiz_prep/` | Ligand and receptor preparation workflows and binding-box verification |
-| `docking_local/` | Aligned docking receptor structures used for reproducible coordinate frames |
+| `ortiz_prep/receptors/` | The five prepared receptors in PDBQT format and the two docking boxes, regenerable from `scripts/prep_ext.py` and `ortiz_prep/prep_glut1.py` |
 | `figuras/` | Publication-ready figures (300–400 DPI), Graphical Abstract, and auto-generated figure captions (`figuras/leyendas/`) |
 | `scripts/` | Shared plotting/PyMOL style modules, figure generators, and manuscript assembly scripts |
 
 > **Note on raw trajectories:** Raw docking output files (~2,000+ `.pdbqt` poses) are excluded from Git tracking and archived alongside the frozen release on Zenodo.
 
+> **Note on the run count:** 2,520 production runs were executed in total; 2,370 of them are reported here and deposited (79 ligands x 5 receptors x 2 scoring functions x 3 seeds: 21 primary compounds, 57 secondary compounds and the reference ligand C3361). The remaining 150 belong to compounds of an unrelated, unpublished project; they are neither reported nor deposited, and no analysis in the paper uses them. Internal notes such as `controles/criterio_exhaustividad.md` quote the 2,520 figure.
+
+> **Note on the docking boxes:** `box_from()` in `scripts/prep_ext.py` derives a box from the extent of the co-crystallised ligand plus a 10 A margin, which gives non-cubic boxes (19.3 x 12.3 x 22.5 for the PfHT1 frame, 13.2 x 20.1 x 25.2 for the hGLUT3 frame). The production docking used cubic 28 x 28 x 28 A boxes on the same two centres, (-25.320, -46.944, 2.207) and (105.209, 11.874, 64.613). The deposited `*_box.txt` files carry the production boxes; the script's own output does not reproduce their size.
+
 ## Key Findings
 
-1. **Null primary endpoint:** Across the balanced Ortiz *et al.* dataset ($n = 18$ compounds with defined $SI = IC_{50,\text{hGLUT1}}/IC_{50,\text{PfHT1}}$, spanning 3.23 orders of magnitude), $\Delta\text{Score}$ shows no correlation with $\log_{10}\text{SI}$ ($\rho = -0.039$, 95% CI $[-0.459, +0.421]$) and fails sign-agreement thresholds ($8/18$ vs. $\ge 13/18$ pre-specified).
-2. **Consistent across all 12 receptor/scoring combinations:** Evaluating all pairings of PfHT1 (`6M2L`, `6M20`) and human orthologues (`6THA`, `7CRZ`, `4ZW9`) with AutoDock Vina and Vinardo yields $\rho \in [-0.077, +0.298]$, with no protocol reaching statistical or practical utility.
+1. **Null primary endpoint:** Across the balanced Ortiz *et al.* dataset ($n = 18$ compounds with defined $SI = IC_{50,\text{hGLUT1}}/IC_{50,\text{PfHT1}}$, spanning 3.23 orders of magnitude), $\Delta\text{Score}$ shows no correlation with $\log_{10}\text{SI}$ ($\rho = -0.031$, 95% BCa CI $[-0.433, +0.434]$) and fails sign-agreement thresholds ($8/18$ vs. $\ge 13/18$ pre-specified).
+2. **Consistent across all 12 receptor/scoring combinations:** Evaluating all pairings of PfHT1 (`6M2L`, `6M20`) and human orthologues (`6THA`, `7CRZ`, `4ZW9`) with AutoDock Vina and Vinardo yields $\rho \in [-0.110, +0.288]$, with no protocol reaching statistical or practical utility.
 3. **Mechanistic diagnosis (Scoring vs. Sampling failure):** Redocking controls distinguish valid glucose redocking in PfHT1 (`6M20`, $\text{RMSD} \approx 1.0\text{ \AA}$) from **scoring failure** for C3361 in PfHT1 (`6M2L`, $\Delta E > 0$ favoring an incorrect pose) and **sampling failure** for C3361 in hGLUT3 (`7CRZ`, where the induced sub-pocket is absent).
 
 ## Reproducing the Figures
